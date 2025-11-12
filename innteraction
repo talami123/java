@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Interactive Photo Gallery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>My Photo Gallery</h1>
+
+  <div id="image">
+    <img id="displayed-image" src="placeholder.jpg" alt="Hover over an image below to display it here.">
+  </div>
+
+  <div id="gallery">
+    <img src="img1-thumb.jpg" alt="Sunset" onmouseover="showImage(this)" onmouseout="hideImage()">
+    <img src="img2-thumb.jpg" alt="Mountains" onmouseover="showImage(this)" onmouseout="hideImage()">
+    <img src="img3-thumb.jpg" alt="Beach" onmouseover="showImage(this)" onmouseout="hideImage()">
+  </div>
+
+  <p id="description">Hover over an image to see it here.</p>
+
+  <script  >function showImage(img) {
+  // Get the large display image and description
+  const display = document.getElementById('displayed-image');
+  const description = document.getElementById('description');
+
+  // Update the source and alt text dynamically
+  display.src = img.src.replace('-thumb', ''); // assumes full-size image has no "-thumb" suffix
+  display.alt = img.alt;
+  
+  // Update the description text
+  description.textContent = img.alt;
+}
+
+function hideImage() {
+  // Reset to default placeholder
+  const display = document.getElementById('displayed-image');
+  const description = document.getElementById('description');
+
+  display.src = 'placeholder.jpg';
+  description.textContent = 'Hover over an image to see it here.';
+}
+</script>
+</body>
+</html>
